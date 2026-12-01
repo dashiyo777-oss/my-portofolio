@@ -32,8 +32,24 @@ h2{font-size:1rem;margin-bottom:10px;letter-spacing:.04em}
 .soon-list{display:flex;flex-direction:column;gap:8px}
 .soon-item{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .soon-date{color:var(--soon);font-weight:700;font-size:.85rem;white-space:nowrap}
-.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+.finder{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.searchbox{position:relative}
+.search{width:100%;padding:12px 44px 12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;-webkit-appearance:none;appearance:none}
+.search::-webkit-search-cancel-button{display:none}
+.search:focus{outline:none;border-color:var(--accent)}
 .search::placeholder{color:var(--sub)}
+.clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;background:none;color:var(--sub);font-size:1.1rem;cursor:pointer;display:none}
+.searchbox.has-q .clear{display:block}
+.chips + .chips{padding-top:2px}
+.chip .n{opacity:.7;font-size:.75rem;margin-left:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.8rem;color:var(--sub)}
+.bar strong{color:var(--accent)}
+.sort{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.8rem}
+.reset{border:none;background:none;color:var(--accent);font-size:.8rem;cursor:pointer;text-decoration:underline;padding:4px}
+mark{background:rgba(240,163,94,.35);color:inherit;border-radius:3px;padding:0 1px}
+.hit{color:var(--sub);font-size:.78rem;margin-top:4px;overflow-wrap:anywhere}
+.totop{position:fixed;right:16px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:none;z-index:6}
+.totop.show{display:block}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.82rem;cursor:pointer;min-height:36px}
@@ -72,8 +88,23 @@ footer{margin-top:36px;text-align:center;color:var(--sub);font-size:.8rem}
 
   <section>
     <h2>すべての曲</h2>
-    <input class="search" id="q" type="search" placeholder="曲名・アーティスト・歌詞の言葉で探す" aria-label="曲名・アーティストで探す">
-    <div class="chips" id="chips" role="group" aria-label="アーティストで絞り込む"></div>
+    <div class="finder">
+      <div class="searchbox" id="searchbox">
+        <input class="search" id="q" type="search" placeholder="🔍 曲名・アーティスト・歌詞で探す" aria-label="曲名・アーティスト・歌詞で探す" autocomplete="off">
+        <button class="clear" id="clear" type="button" aria-label="検索をクリア">✕</button>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="アーティストで絞り込む"></div>
+      <div class="chips" id="kinds" role="group" aria-label="種類で絞り込む"></div>
+      <div class="bar">
+        <span><span id="result"></span> <button class="reset" id="reset" type="button" hidden>条件をリセット</button></span>
+        <select class="sort" id="sort" aria-label="並び順">
+          <option value="new">新しい順</option>
+          <option value="old">古い順</option>
+          <option value="title">曲名順</option>
+          <option value="artist">アーティスト順</option>
+        </select>
+      </div>
+    </div>
     <div class="songs" id="songs"></div>
   </section>
 
@@ -86,6 +117,7 @@ footer{margin-top:36px;text-align:center;color:var(--sub);font-size:.8rem}
     <p>© 2026 LEO</p>
   </footer>
 </div>
+<button class="totop" id="totop" type="button" aria-label="ページの先頭へ">↑</button>
 
 <script>
 // 曲や歌詞を更新したらすぐ見えるように、データは毎回最新を読み込む（ブラウザに古いものが残らないようにする）
@@ -103,7 +135,8 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 
 // 読み取りが不確かな曲名（check）はファン向けには出さない
 // ひらがなで検索してもカタカナの読みに当たるように、また ’ と ' の違いでも当たるようにそろえる
-const norm = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/\s+/g, "");
+// 全角と半角、大文字と小文字の違いもそろえる（検索語はスペースで区切って、すべてを含む曲を出す）
+const norm = s => String(s).normalize("NFKC").toLowerCase().replace(/[’‘`]/g, "'").replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
 const subtitle = s => s.en && s.en !== s.title ? `<div class="song-en">${esc(s.en)}</div>` : "";
 
 const songs = SONGS.filter(s => !s.check).map(s => ({
@@ -140,37 +173,124 @@ if(soon.length){
     </div>`).join("");
 }
 
-const artists = [...new Set(songs.map(s => s.artist))].sort((a,b) => a.localeCompare(b, "ja"));
-let current = "";
+const listenable = s => !!(s.nodee || s.link || s.youtube);
+const KINDS = [
+  {key:"", label:"すべての曲"},
+  {key:"lyrics", label:"歌詞が読める", test: s => !!lyricsOf(s)},
+  {key:"listen", label:"今すぐ聴ける", test: s => !isUpcoming(s) && listenable(s)},
+  {key:"new", label:"最近の配信", test: s => {
+    if(!s.release || isUpcoming(s)) return false;
+    const d = new Date(today); d.setDate(d.getDate() - 60);
+    return s.release >= d.toISOString().slice(0,10);
+  }},
+  {key:"soon", label:"配信予定", test: isUpcoming},
+];
+
+const params = new URLSearchParams(location.search);
+let current = params.get("artist") || "";
+let kind = params.get("kind") || "";
+const qEl = document.getElementById("q"), sortEl = document.getElementById("sort");
+qEl.value = params.get("q") || "";
+if([...sortEl.options].some(o => o.value === params.get("sort"))) sortEl.value = params.get("sort");
+
+const artistCount = {};
+songs.forEach(s => artistCount[s.artist] = (artistCount[s.artist] || 0) + 1);
+const artists = Object.keys(artistCount).sort((a,b) => a.localeCompare(b, "ja"));
+if(current && !artistCount[current]) current = "";
+if(!KINDS.some(k => k.key === kind)) kind = "";
+
 const chips = document.getElementById("chips");
 chips.innerHTML = ["", ...artists].map(a =>
-  `<button class="chip" type="button" data-artist="${esc(a)}" aria-pressed="${a === "" ? "true" : "false"}">${a === "" ? "すべて" : esc(a)}</button>`
+  `<button class="chip" type="button" data-artist="${esc(a)}">${a === "" ? "全アーティスト" : `${esc(a)}<span class="n">${artistCount[a]}</span>`}</button>`
 ).join("");
+const kinds = document.getElementById("kinds");
+kinds.innerHTML = KINDS.map(k => `<button class="chip" type="button" data-kind="${k.key}">${k.label}</button>`).join("");
+
 chips.addEventListener("click", e => {
   const b = e.target.closest(".chip"); if(!b) return;
-  current = b.dataset.artist;
-  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b ? "true" : "false"));
-  render();
+  current = b.dataset.artist; render();
 });
-document.getElementById("q").addEventListener("input", render);
+kinds.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  kind = b.dataset.kind; render();
+});
+qEl.addEventListener("input", render);
+sortEl.addEventListener("change", render);
+document.getElementById("clear").addEventListener("click", () => { qEl.value = ""; render(); qEl.focus(); });
+document.getElementById("reset").addEventListener("click", () => {
+  qEl.value = ""; current = ""; kind = ""; sortEl.value = "new"; render();
+});
+const totop = document.getElementById("totop");
+addEventListener("scroll", () => totop.classList.toggle("show", scrollY > 600), {passive:true});
+totop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+
+// 当たった語を目立たせる（正規化で文字数が変わる表記のときは強調しない）
+function hl(text, words){
+  const src = String(text), n = norm(src);
+  if(!words.length || n.length !== src.length) return esc(src);
+  const on = new Array(src.length).fill(false);
+  words.forEach(w => { for(let k = n.indexOf(w); k >= 0; k = n.indexOf(w, k + w.length)) for(let j = k; j < k + w.length; j++) on[j] = true; });
+  let out = "", open = false;
+  for(let i = 0; i < src.length; i++){
+    if(on[i] !== open){ out += on[i] ? "<mark>" : "</mark>"; open = on[i]; }
+    out += esc(src[i]);
+  }
+  return out + (open ? "</mark>" : "");
+}
+// 曲名などに無く歌詞の中で見つかったときは、その行を見せる
+function lyricHit(s, words){
+  const ly = lyricsOf(s); if(!ly || !words.length) return "";
+  const head = norm([s.title, s.artist, s.en || "", s.kana || ""].join(" "));
+  const inLyrics = words.filter(w => !head.includes(w));
+  if(!inLyrics.length) return "";
+  const line = ly.split("\n").find(l => inLyrics.some(w => norm(l).includes(w)));
+  return line ? `<div class="hit">歌詞：「${hl(line.trim(), inLyrics)}」</div>` : "";
+}
+
+const collator = new Intl.Collator("ja");
+const SORTS = {
+  new: (a,b) => b.sortKey.localeCompare(a.sortKey) || collator.compare(a.title, b.title),
+  old: (a,b) => (!a.sortKey) - (!b.sortKey) || a.sortKey.localeCompare(b.sortKey) || collator.compare(a.title, b.title),
+  title: (a,b) => collator.compare(a.kana || a.title, b.kana || b.title),
+  artist: (a,b) => collator.compare(a.artist, b.artist) || b.sortKey.localeCompare(a.sortKey),
+};
 
 function render(){
-  const q = norm(document.getElementById("q").value);
+  const words = norm(qEl.value).split(/\s+/).filter(Boolean);
+  const k = KINDS.find(x => x.key === kind);
   const list = songs.filter(s =>
     (!current || s.artist === current) &&
-    (!q || norm([s.title, s.artist, s.en || "", s.kana || "", lyricsOf(s)].join(" ")).includes(q))
-  );
+    (!k.test || k.test(s)) &&
+    (!words.length || (h => words.every(w => h.includes(w)))(norm([s.title, s.artist, s.en || "", s.kana || "", lyricsOf(s)].join(" "))))
+  ).sort(SORTS[sortEl.value] || SORTS.new);
+
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.artist === current ? "true" : "false"));
+  kinds.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.kind === kind ? "true" : "false"));
+  document.getElementById("searchbox").classList.toggle("has-q", !!qEl.value);
+  const narrowed = list.length !== songs.length;
+  document.getElementById("result").innerHTML = narrowed ? `<strong>${list.length}</strong> 曲が見つかりました` : `全 ${songs.length} 曲`;
+  document.getElementById("reset").hidden = !(narrowed || sortEl.value !== "new");
+
+  // 今の条件を URL に残す（このままリンクを共有すると同じ絞り込みで開ける）
+  const p = new URLSearchParams();
+  if(qEl.value.trim()) p.set("q", qEl.value.trim());
+  if(current) p.set("artist", current);
+  if(kind) p.set("kind", kind);
+  if(sortEl.value !== "new") p.set("sort", sortEl.value);
+  history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+
   document.getElementById("songs").innerHTML = list.length ? list.map(s => `
     <div class="song">
       <div class="song-main">
-        <div class="song-title">${esc(s.title)}</div>
-        ${subtitle(s)}
-        <div class="song-artist">${esc(s.artist)}</div>
+        <div class="song-title">${hl(s.title, words)}</div>
+        ${s.en && s.en !== s.title ? `<div class="song-en">${hl(s.en, words)}</div>` : ""}
+        <div class="song-artist">${hl(s.artist, words)}</div>
         ${noteHtml(s)}
+        ${lyricHit(s, words)}
       </div>
       ${linkHtml(s)}
-      ${lyricsOf(s) ? `<details class="lyrics"><summary>歌詞を見る</summary><div class="lyrics-body">${esc(lyricsOf(s))}</div></details>` : ""}
-    </div>`).join("") : `<p class="empty">見つかりませんでした</p>`;
+      ${lyricsOf(s) ? `<details class="lyrics"><summary>歌詞を見る</summary><div class="lyrics-body">${hl(lyricsOf(s), words)}</div></details>` : ""}
+    </div>`).join("") : `<p class="empty">見つかりませんでした。<br>言葉を短くするか、絞り込みを「すべて」に戻してみてください。</p>`;
 }
 
 document.getElementById("count").textContent = `全${songs.length}曲`;
