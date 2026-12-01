@@ -28,12 +28,27 @@ header p{color:var(--sub);font-size:.85rem;margin-top:6px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .controls input[type=text],.controls select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;background:var(--card)}
 .controls input[type=text]{min-width:200px}
+.searchbox{position:relative;flex:1 1 320px;display:flex}
+.searchbox input[type=text]{flex:1;min-width:0;padding:10px 34px 10px 12px;font-size:.95rem;border:2px solid #e8d6bf}
+.searchbox input[type=text]:focus{outline:none;border-color:var(--accent)}
+.searchbox .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:1rem;color:var(--sub);cursor:pointer;padding:4px 6px;display:none}
+.searchbox.has-q .clear{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.filters select{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font-size:.8rem;background:var(--card)}
+.filters select.active{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.result-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:.8rem;color:var(--sub);margin:0 0 10px}
+.result-bar strong{color:var(--accent);font-size:1rem}
+.result-bar .btn{padding:4px 10px;font-size:.75rem}
+.listen{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:600;color:var(--note);text-decoration:none;border:1px solid #cdd9ec;border-radius:12px;padding:0 7px;vertical-align:middle}
+.listen:hover{background:var(--note-soft)}
+mark{background:#ffe9a8;color:inherit;border-radius:2px;padding:0 1px}
+.empty{padding:40px 10px;text-align:center;color:var(--sub)}
 .btn{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:.8rem;color:var(--ink)}
 .btn:hover{background:var(--accent-soft);border-color:var(--accent)}
 .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .hint{font-size:.75rem;color:var(--sub);margin:6px 0 14px}
 /* table */
-.table-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.table-scroll{overflow:auto;max-height:78vh;background:var(--card);border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:1500px;font-size:.8rem}
 thead th{position:sticky;top:0;background:#f5ede1;color:#6b5f4c;font-size:.72rem;padding:10px 8px;white-space:nowrap;border-bottom:2px solid var(--line);z-index:2}
 tbody td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
@@ -81,21 +96,50 @@ footer a{color:var(--accent)}
   <div class="stats" id="stats"></div>
 
   <div class="controls">
-    <input type="text" id="search" placeholder="曲名・アーティストで検索">
-    <select id="artistFilter"><option value="">全アーティスト</option></select>
-    <select id="shortFilter">
+    <div class="searchbox" id="searchbox">
+      <input type="text" id="search" placeholder="🔍 曲名・アーティスト・英題・読み・メモ・歌詞で検索（スペース区切りで絞り込み）" autocomplete="off">
+      <button type="button" class="clear" id="clearSearch" title="検索をクリア">✕</button>
+    </div>
+    <button class="btn primary" id="exportCsv">CSV書き出し</button>
+    <button class="btn" id="exportJson">バックアップ(JSON)</button>
+    <button class="btn" id="importJson">復元(JSON読込)</button>
+    <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+
+  <div class="filters">
+    <select id="artistFilter" data-filter><option value="">アーティスト：すべて</option></select>
+    <select id="statusFilter" data-filter><option value="">状況：すべて</option></select>
+    <select id="lyricsFilter" data-filter>
+      <option value="">歌詞：すべて</option>
+      <option value="on">○ 掲載済</option>
+      <option value="later">配信日から表示</option>
+      <option value="wait">配信待ち</option>
+      <option value="none">未登録</option>
+    </select>
+    <select id="linkFilter" data-filter>
+      <option value="">配信リンク：すべて</option>
+      <option value="yes">あり</option>
+      <option value="no">なし</option>
+    </select>
+    <select id="shortFilter" data-filter>
       <option value="">ショート動画：すべて</option>
       <option value="yes">掲載あり</option>
       <option value="no">未掲載</option>
     </select>
     <select id="sortSel">
-      <option value="new">配信登録日（新しい順）</option>
-      <option value="old">配信登録日（古い順）</option>
+      <option value="rel-new">並び：リリース日（新しい順）</option>
+      <option value="rel-old">並び：リリース日（古い順）</option>
+      <option value="new">並び：配信登録日（新しい順）</option>
+      <option value="old">並び：配信登録日（古い順）</option>
+      <option value="title">並び：曲名（あいうえお順）</option>
+      <option value="artist">並び：アーティスト順</option>
+      <option value="views">並び：アクセス数（多い順）</option>
     </select>
-    <button class="btn primary" id="exportCsv">CSV書き出し</button>
-    <button class="btn" id="exportJson">バックアップ(JSON)</button>
-    <button class="btn" id="importJson">復元(JSON読込)</button>
-    <input type="file" id="importFile" accept=".json" style="display:none">
+  </div>
+  <div class="result-bar">
+    <span id="resultCount"></span>
+    <button class="btn" id="resetFilters" type="button">条件をリセット</button>
+    <span>「/」キーで検索欄へ</span>
   </div>
   <p class="hint">
     ✏️ 曲名・アーティスト名・公開日・各SNSの「未」と「✓掲載」の切り替え・アクセス数・ストリーミング数・メモは<strong>クリックしてそのまま入力・編集</strong>できます（このブラウザに自動保存）。
@@ -108,6 +152,7 @@ footer a{color:var(--accent)}
       <thead>
         <tr>
           <th>No</th>
+          <th>リリース日</th>
           <th>配信登録日</th>
           <th>公開日</th>
           <th>曲名 / アーティスト</th>
@@ -237,29 +282,112 @@ function rowTotal(m){
 // ===== 描画 =====
 const tbody = document.getElementById("tbody");
 
+// 検索用の正規化：全角半角・大文字小文字・ひらがなカタカナ・アポストロフィの違いを吸収
+function norm(str){
+  return String(str || "").normalize("NFKC").toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+}
+const listenUrl = m => m.nodee ? "https://nodee.net/a/" + m.nodee : (m.link || "");
+function haystack(m){
+  return norm([m.title, m.artist, m.en, m.kana, m.memo, m.status,
+    (typeof LYRICS !== "undefined" && LYRICS[m.id]) || ""].join(" "));
+}
+const FILTER_IDS = ["artistFilter","statusFilter","lyricsFilter","linkFilter","shortFilter"];
+const PREF_KEY = "sakkyoku-list-filters-v1";
+function savePrefs(){
+  const v = {search: document.getElementById("search").value, sort: document.getElementById("sortSel").value};
+  FILTER_IDS.forEach(id => v[id] = document.getElementById(id).value);
+  try{ localStorage.setItem(PREF_KEY, JSON.stringify(v)); }catch(e){}
+}
+function loadPrefs(){
+  let v = {};
+  try{ v = JSON.parse(localStorage.getItem(PREF_KEY)) || {}; }catch(e){}
+  [...FILTER_IDS, "sortSel"].forEach(id => {
+    const el = document.getElementById(id), val = id === "sortSel" ? v.sort : v[id];
+    if(val != null && [...el.options].some(o => o.value === val)) el.value = val;
+  });
+  if(v.search) document.getElementById("search").value = v.search;
+}
+const fmtDate = d => d ? d.replace(/-/g,".") : "";
+// 検索語に当たった部分を黄色で示す（表示用。元の文字はそのまま）
+function hl(text, words){
+  const t = escapeHtml(text);
+  if(!words.length) return t;
+  let out = "", i = 0;
+  const src = String(text);
+  const n = norm(src);
+  // 正規化しても長さが変わらない場合だけ位置を合わせて強調
+  if(n.length !== src.length) return t;
+  const marks = new Array(src.length).fill(false);
+  words.forEach(w => { let k = n.indexOf(w); while(k >= 0){ for(let j=k;j<k+w.length;j++) marks[j]=true; k = n.indexOf(w, k + w.length); } });
+  let open = false;
+  for(i=0;i<src.length;i++){
+    if(marks[i] && !open){ out += "<mark>"; open = true; }
+    if(!marks[i] && open){ out += "</mark>"; open = false; }
+    out += escapeHtml(src[i]);
+  }
+  if(open) out += "</mark>";
+  return out;
+}
+
 function render(){
-  const q = document.getElementById("search").value.trim().toLowerCase();
+  const words = norm(document.getElementById("search").value).split(/\s+/).filter(Boolean);
   const af = document.getElementById("artistFilter").value;
+  const stf = document.getElementById("statusFilter").value;
+  const lf = document.getElementById("lyricsFilter").value;
+  const lkf = document.getElementById("linkFilter").value;
   const sf = document.getElementById("shortFilter").value;
   const sort = document.getElementById("sortSel").value;
+  document.getElementById("searchbox").classList.toggle("has-q", !!document.getElementById("search").value);
+  FILTER_IDS.forEach(id => document.getElementById(id).classList.toggle("active", !!document.getElementById(id).value));
 
-  let list = SONGS.map(merged);
-  if(q) list = list.filter(m => (m.title + m.artist).toLowerCase().includes(q));
+  const all = SONGS.map(merged);
+  let list = all;
+  if(words.length) list = list.filter(m => { const h = haystack(m); return words.every(w => h.includes(w)); });
   if(af) list = list.filter(m => m.artist === af);
+  if(stf) list = list.filter(m => m.status === stf);
+  if(lf) list = list.filter(m => lyricsState(m) === lf);
+  if(lkf === "yes") list = list.filter(m => listenUrl(m));
+  if(lkf === "no") list = list.filter(m => !listenUrl(m));
   if(sf === "yes") list = list.filter(hasShort);
   if(sf === "no") list = list.filter(m => !hasShort(m));
+
+  const byKey = (key, desc) => (a,b) => {
+    const x = key(a), y = key(b);
+    if(!x && !y) return a.id.localeCompare(b.id);
+    if(!x) return 1;   // 日付などが空の行は常に末尾へ
+    if(!y) return -1;
+    return desc ? y.localeCompare(x) || b.id.localeCompare(a.id) : x.localeCompare(y) || a.id.localeCompare(b.id);
+  };
+  const collator = new Intl.Collator("ja");
+  const sorters = {
+    "rel-new": byKey(m => m.release || m.reg, true),
+    "rel-old": byKey(m => m.release || m.reg, false),
+    "new": byKey(m => m.reg, true),
+    "old": byKey(m => m.reg, false),
+    "title": (a,b) => collator.compare(a.kana || a.title, b.kana || b.title),
+    "artist": (a,b) => collator.compare(a.artist, b.artist) || collator.compare(a.kana || a.title, b.kana || b.title),
+    "views": (a,b) => rowTotal(b) - rowTotal(a) || a.id.localeCompare(b.id),
+  };
   list.sort((a,b)=>{
-    // 新曲は常に先頭、配信登録日が空（ROUTER未登録）の行は常に末尾へ
+    // 新曲は常に先頭
     const an = a.status==="新曲", bn = b.status==="新曲";
     if(an !== bn) return an ? -1 : 1;
-    if(!a.reg && !b.reg) return a.id.localeCompare(b.id);
-    if(!a.reg) return 1;
-    if(!b.reg) return -1;
-    return sort==="new" ? b.reg.localeCompare(a.reg) || b.id.localeCompare(a.id)
-                        : a.reg.localeCompare(b.reg) || a.id.localeCompare(b.id);
+    return (sorters[sort] || sorters["rel-new"])(a,b);
   });
 
+  const filtered = list.length !== all.length;
+  document.getElementById("resultCount").innerHTML = filtered
+    ? `全${all.length}曲中 <strong>${list.length}</strong> 曲を表示`
+    : `全 <strong>${all.length}</strong> 曲`;
+  document.getElementById("resetFilters").style.display = (filtered || sort !== "rel-new") ? "" : "none";
+  savePrefs();
+
   tbody.innerHTML = "";
+  if(!list.length){
+    tbody.innerHTML = `<tr><td colspan="18" class="empty">条件に合う曲がありません。検索語や絞り込みを見直してください。</td></tr>`;
+  }
   list.forEach((m,i)=>{
     const tr = document.createElement("tr");
     tr.dataset.id = m.id;
@@ -274,11 +402,12 @@ function render(){
 
     tr.innerHTML = `
       <td class="num-col">${i+1}</td>
+      <td>${m.release ? fmtDate(m.release) : "未定"}</td>
       <td>${m.reg ? m.reg.replace(/-/g,".") : "未登録"}</td>
       <td><input type="date" class="pub-input" data-field="pub" value="${m.pub}"></td>
       <td class="title-cell">
-        <span contenteditable="true" data-field="title" spellcheck="false">${escapeHtml(m.title)}</span>${m.check ? '<span class="badge check" title="スクリーンショットの文字が不鮮明だったため要確認。クリックして修正してください">要確認</span>' : ""}
-        <span class="artist" contenteditable="true" data-field="artist" spellcheck="false">${escapeHtml(m.artist)}</span>
+        <span contenteditable="true" data-field="title" spellcheck="false">${hl(m.title, words)}</span>${listenUrl(m) ? `<a class="listen" href="${escapeHtml(listenUrl(m))}" target="_blank" rel="noopener" title="配信ページを開く">▶ 聴く</a>` : ""}${m.check ? '<span class="badge check" title="スクリーンショットの文字が不鮮明だったため要確認。クリックして修正してください">要確認</span>' : ""}
+        <span class="artist" contenteditable="true" data-field="artist" spellcheck="false">${hl(m.artist, words)}</span>
       </td>
       <td><span class="badge ${(m.status==="手続完了"||m.status==="配信中")?"ok":m.status==="供給準備中"?"wait":m.status==="新曲"?"new":"na"}">${m.status}</span></td>
       <td class="num-col">${lyBadge}</td>
@@ -365,25 +494,48 @@ tbody.addEventListener("blur", e=>{
   if(e.target.isContentEditable) render();
 }, true);
 
-["search","artistFilter","shortFilter","sortSel"].forEach(id=>{
+["search","sortSel",...FILTER_IDS].forEach(id=>{
   document.getElementById(id).addEventListener("input", render);
+});
+document.getElementById("clearSearch").addEventListener("click", ()=>{
+  const el = document.getElementById("search"); el.value = ""; render(); el.focus();
+});
+document.getElementById("resetFilters").addEventListener("click", ()=>{
+  document.getElementById("search").value = "";
+  FILTER_IDS.forEach(id => document.getElementById(id).value = "");
+  document.getElementById("sortSel").value = "rel-new";
+  render();
+});
+// 「/」で検索欄へ、Esc で検索をクリア
+document.addEventListener("keydown", e=>{
+  const el = document.getElementById("search");
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+  if(e.key === "/" && !typing){ e.preventDefault(); el.focus(); el.select(); }
+  if(e.key === "Escape" && e.target === el){ el.value = ""; render(); }
 });
 
 // アーティスト絞り込みの選択肢
 (function(){
-  const sel = document.getElementById("artistFilter");
-  [...new Set(SONGS.map(s=>s.artist))].sort().forEach(a=>{
-    const o = document.createElement("option"); o.value = a; o.textContent = a; sel.appendChild(o);
-  });
+  // 選択肢に曲数を添える
+  const fill = (id, values) => {
+    const sel = document.getElementById(id);
+    const count = {}; values.forEach(v => count[v] = (count[v]||0) + 1);
+    Object.keys(count).sort(new Intl.Collator("ja").compare).forEach(v=>{
+      const o = document.createElement("option"); o.value = v; o.textContent = `${v}（${count[v]}）`; sel.appendChild(o);
+    });
+  };
+  fill("artistFilter", SONGS.map(s=>s.artist));
+  fill("statusFilter", SONGS.map(s=>s.status));
 })();
+loadPrefs();
 
 // ===== 書き出し / 読み込み =====
 document.getElementById("exportCsv").addEventListener("click", ()=>{
-  const head = ["No","配信登録日","公開日","曲名","アーティスト","状況","歌詞","ショート動画",
+  const head = ["No","リリース日","配信登録日","公開日","曲名","アーティスト","状況","歌詞","ショート動画",
     ...PLATFORMS.flatMap(p=>[p.label+"掲載", p.label+"アクセス数"]),
     "アクセス数合計","ストリーミング数","メモ"];
   const rows = SONGS.map(merged).map((m,i)=>[
-    i+1, m.reg, m.pub, m.title, m.artist, m.status, {on:"掲載済",later:"配信日から",wait:"配信待ち",none:""}[lyricsState(m)], hasShort(m)?"掲載済":"未掲載",
+    i+1, m.release || "", m.reg, m.pub, m.title, m.artist, m.status, {on:"掲載済",later:"配信日から",wait:"配信待ち",none:""}[lyricsState(m)], hasShort(m)?"掲載済":"未掲載",
     ...PLATFORMS.flatMap(p=>[m.sns[p.key].on?"○":"", m.sns[p.key].views]),
     rowTotal(m)||"", m.streams, m.memo
   ]);
