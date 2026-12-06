@@ -109,5 +109,5 @@ const SONGS = [
   {id:"s101", release:"2026-12-01", link:"https://linkco.re/vu8YNr1v", reg:"", title:"Outrun the Wind", en:"Outrun the Wind", kana:"アウトランザウィンド", artist:"Rolling All Stars", status:"配信中", memo0:"TuneCore Japan・風を追い越せ の英語版・配信中（配信期間 12/1〜）", note:false},
   {id:"s102", release:"2026-12-01", link:"https://linkco.re/xnbgPRhT", reg:"", title:"風を追い越せ", kana:"カゼヲオイコセ", artist:"Rolling All Stars", status:"配信中", memo0:"TuneCore Japan・Outrun the Wind の日本語版・配信中（配信期間 12/1〜）", note:false},
   {id:"s103", release:"2026-11-29", link:"https://linkco.re/rtZRtSPz", reg:"", title:"聖夜の止まり木", kana:"セイヤノトマリギ", artist:"琥珀譲二", status:"配信中", memo0:"TuneCore Japan・配信中（配信期間 11/29〜）", note:false},
-  {id:"s104", reg:"", title:"Where the Sunlight Used to Fall", en:"Where the Sunlight Used to Fall", kana:"ウェアザサンライトユーズドトゥフォール", artist:"Amber & Rain", status:"供給準備中", memo0:"新曲・歌詞あり・配信日と配信リンクは未定", note:false},
+  {id:"s104", release:"2026-12-03", link:"https://linkco.re/NB9gYR9N", reg:"", title:"Where the Sunlight Used to Fall", en:"Where the Sunlight Used to Fall", kana:"ウェアザサンライトユーズドトゥフォール", artist:"Amber & Rain", status:"配信中", memo0:"TuneCore Japan・12/3から配信中", note:false},
 ];
