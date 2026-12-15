@@ -114,4 +114,5 @@ const SONGS = [
   {id:"s106", release:"2026-12-10", link:"https://linkco.re/DruqzFfx", reg:"", title:"Jingle Bells 2099", en:"Jingle Bells 2099", kana:"ジングルベルニーゼロキューキュー", artist:"Maron", status:"配信中", memo0:"新曲・配信リンクあり・配信日は仮で12/10（正式な日付が分かれば修正）", note:false},
   {id:"s107", release:"2026-12-10", link:"https://linkco.re/VVRtN9FC", reg:"", title:"星降るベル", kana:"ホシフルベル", artist:"Maron", status:"配信中", memo0:"新曲・配信リンクあり・配信日は仮で12/10（正式な日付が分かれば修正）", note:false},
   {id:"s108", release:"2026-12-15", link:"https://linkco.re/FMsVCN3m", reg:"", title:"消えない灯", kana:"キエナイアカリ", artist:"水野灯", status:"配信中", memo0:"新曲・歌詞あり・12/15から配信中", note:false},
+  {id:"s109", release:"2026-12-15", link:"https://linkco.re/e601vXGh", reg:"", title:"The Light You Left On", en:"The Light You Left On", kana:"ザライトユーレフトオン", artist:"w-Band", status:"配信中", memo0:"新曲・歌詞あり・12/15から配信中・消えない灯 の英語版", note:false},
 ];
