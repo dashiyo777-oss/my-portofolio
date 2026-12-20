@@ -113,6 +113,7 @@ const SONGS = [
   {id:"s105", release:"2026-12-03", link:"https://linkco.re/pbHaNyAq", reg:"", title:"陽だまりの消えた街", kana:"ヒダマリノキエタマチ", artist:"琥珀譲二", status:"配信中", memo0:"TuneCore Japan・12/3から配信中・Where the Sunlight Used to Fall の日本語版", note:false},
   {id:"s106", release:"2026-12-10", link:"https://linkco.re/DruqzFfx", reg:"", title:"Jingle Bells 2099", en:"Jingle Bells 2099", kana:"ジングルベルニーゼロキューキュー", artist:"Maron", status:"配信中", memo0:"新曲・配信リンクあり・配信日は仮で12/10（正式な日付が分かれば修正）", note:false},
   {id:"s107", release:"2026-12-10", link:"https://linkco.re/VVRtN9FC", reg:"", title:"星降るベル", kana:"ホシフルベル", artist:"Maron", status:"配信中", memo0:"新曲・配信リンクあり・配信日は仮で12/10（正式な日付が分かれば修正）", note:false},
-  {id:"s108", release:"2026-12-15", link:"https://linkco.re/FMsVCN3m", reg:"", title:"消えない灯", kana:"キエナイアカリ", artist:"水野灯", status:"配信中", memo0:"新曲・歌詞あり・12/15から配信中", note:false},
-  {id:"s109", release:"2026-12-15", link:"https://linkco.re/e601vXGh", reg:"", title:"The Light You Left On", en:"The Light You Left On", kana:"ザライトユーレフトオン", artist:"w-Band", status:"配信中", memo0:"新曲・歌詞あり・12/15から配信中・消えない灯 の英語版", note:false},
+  {id:"s108", release:"2026-12-25", link:"https://linkco.re/FMsVCN3m", reg:"", title:"消えない灯", kana:"キエナイアカリ", artist:"水野灯", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25（TuneCoreダッシュボードで確認）", note:false},
+  {id:"s109", release:"2026-12-25", link:"https://linkco.re/e601vXGh", reg:"", title:"The Light You Left On", en:"The Light You Left On", kana:"ザライトユーレフトオン", artist:"w-Band", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25（TuneCoreダッシュボードで確認）・消えない灯 の英語版", note:false},
+  {id:"s110", release:"2026-12-25", link:"https://linkco.re/2SsGe023", reg:"", title:"夜明けのファンファーレ", kana:"ヨアケノファンファーレ", artist:"NANASIGNAL（ナナシグナル）", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25", note:false},
 ];
