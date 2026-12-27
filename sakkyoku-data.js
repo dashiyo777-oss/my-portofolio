@@ -119,4 +119,5 @@ const SONGS = [
   {id:"s111", release:"2026-12-25", link:"https://linkco.re/UAFEzzCZ", reg:"", title:"Fanfare at Dawn", en:"Fanfare at Dawn", kana:"ファンファーレアットドーン", artist:"NANASIGNAL（ナナシグナル）", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25（TuneCoreダッシュボードで確認）・夜明けのファンファーレ の英語版", note:false},
   {id:"s112", reg:"", title:"一月のスノードロップ", kana:"イチガツノスノードロップ", artist:"花明り", status:"供給準備中", memo0:"TuneCore Japan（リリースID TCJPR0002132417）・シングル・J-Pop／歌謡曲・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
   {id:"s113", reg:"", title:"雪が降るたび", kana:"ユキガフルタビ", artist:"水野灯", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
+  {id:"s114", reg:"", title:"Snow on the Roof", en:"Snow on the Roof", kana:"スノーオンザルーフ", artist:"Rolling All Stars", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
 ];
