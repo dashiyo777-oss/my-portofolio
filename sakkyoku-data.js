@@ -120,4 +120,5 @@ const SONGS = [
   {id:"s112", reg:"", title:"一月のスノードロップ", kana:"イチガツノスノードロップ", artist:"花明り", status:"供給準備中", memo0:"TuneCore Japan（リリースID TCJPR0002132417）・シングル・J-Pop／歌謡曲・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
   {id:"s113", reg:"", title:"雪が降るたび", kana:"ユキガフルタビ", artist:"水野灯", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
   {id:"s114", reg:"", title:"Snow on the Roof", en:"Snow on the Roof", kana:"スノーオンザルーフ", artist:"Rolling All Stars", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
+  {id:"s115", reg:"", title:"雪を知らない港から", kana:"ユキヲシラナイミナトカラ", artist:"Seira Lumen", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
 ];
