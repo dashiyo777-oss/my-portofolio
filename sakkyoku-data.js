@@ -117,8 +117,9 @@ const SONGS = [
   {id:"s109", release:"2026-12-25", link:"https://linkco.re/e601vXGh", reg:"", title:"The Light You Left On", en:"The Light You Left On", kana:"ザライトユーレフトオン", artist:"w-Band", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25（TuneCoreダッシュボードで確認）・消えない灯 の英語版", note:false},
   {id:"s110", release:"2026-12-25", link:"https://linkco.re/2SsGe023", reg:"", title:"夜明けのファンファーレ", kana:"ヨアケノファンファーレ", artist:"NANASIGNAL（ナナシグナル）", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25・英語版は Fanfare at Dawn", note:false},
   {id:"s111", release:"2026-12-25", link:"https://linkco.re/UAFEzzCZ", reg:"", title:"Fanfare at Dawn", en:"Fanfare at Dawn", kana:"ファンファーレアットドーン", artist:"NANASIGNAL（ナナシグナル）", status:"手続完了", memo0:"新曲・歌詞あり・リリース予定 12/25（TuneCoreダッシュボードで確認）・夜明けのファンファーレ の英語版", note:false},
-  {id:"s112", reg:"", title:"一月のスノードロップ", kana:"イチガツノスノードロップ", artist:"花明り", status:"供給準備中", memo0:"TuneCore Japan（リリースID TCJPR0002132417）・シングル・J-Pop／歌謡曲・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
-  {id:"s113", reg:"", title:"雪が降るたび", kana:"ユキガフルタビ", artist:"水野灯", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
-  {id:"s114", reg:"", title:"Snow on the Roof", en:"Snow on the Roof", kana:"スノーオンザルーフ", artist:"Rolling All Stars", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
-  {id:"s115", reg:"", title:"雪を知らない港から", kana:"ユキヲシラナイミナトカラ", artist:"Seira Lumen", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
+  {id:"s112", reg:"", title:"一月のスノードロップ", kana:"イチガツノスノードロップ", artist:"花明り", status:"手続完了", memo0:"TuneCore Japan（リリースID TCJPR0002132417）・シングル・J-Pop／歌謡曲・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
+  {id:"s113", reg:"", title:"雪が降るたび", kana:"ユキガフルタビ", artist:"水野灯", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
+  {id:"s114", reg:"", title:"Snow on the Roof", en:"Snow on the Roof", kana:"スノーオンザルーフ", artist:"Rolling All Stars", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
+  {id:"s115", reg:"", title:"雪を知らない港から", kana:"ユキヲシラナイミナトカラ", artist:"Seira Lumen", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
+  {id:"s116", reg:"", title:"January Sky", en:"January Sky", kana:"ジャニュアリースカイ", artist:"w-Band", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
 ];
