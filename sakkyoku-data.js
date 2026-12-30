@@ -121,5 +121,5 @@ const SONGS = [
   {id:"s113", reg:"", title:"雪が降るたび", kana:"ユキガフルタビ", artist:"水野灯", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
   {id:"s114", reg:"", title:"Snow on the Roof", en:"Snow on the Roof", kana:"スノーオンザルーフ", artist:"Rolling All Stars", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
   {id:"s115", reg:"", title:"雪を知らない港から", kana:"ユキヲシラナイミナトカラ", artist:"Seira Lumen", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
-  {id:"s116", reg:"", title:"January Sky", en:"January Sky", kana:"ジャニュアリースカイ", artist:"w-Band", status:"供給準備中", memo0:"TuneCore Japan・シングル・審査中・歌詞あり・配信日と配信リンクは未定", note:false},
+  {id:"s116", release:"2026-12-31", link:"https://linkco.re/bDUeD3aZ", reg:"", title:"January Sky", en:"January Sky", kana:"ジャニュアリースカイ", artist:"w-Band", status:"手続完了", memo0:"TuneCore Japan・シングル・歌詞あり・リリース予定 12/31（TuneCoreダッシュボードで確認）", note:false},
 ];
