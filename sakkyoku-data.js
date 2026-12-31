@@ -120,6 +120,6 @@ const SONGS = [
   {id:"s112", release:"2026-12-27", link:"https://linkco.re/6zbnGSSe", reg:"", title:"一月のスノードロップ", kana:"イチガツノスノードロップ", artist:"花明り", status:"配信中", memo0:"TuneCore Japan（リリースID TCJPR0002132417）・シングル・J-Pop／歌謡曲・歌詞あり・12/27から配信中", note:false},
   {id:"s113", release:"2026-12-27", link:"https://linkco.re/QXzCXAQ8", reg:"", title:"雪が降るたび", kana:"ユキガフルタビ", artist:"水野灯", status:"配信中", memo0:"TuneCore Japan・シングル・歌詞あり・配信リンクあり・12/27から配信中", note:false},
   {id:"s114", release:"2026-12-27", link:"https://linkco.re/3Te23vxV", reg:"", title:"Snow on the Roof", en:"Snow on the Roof", kana:"スノーオンザルーフ", artist:"Rolling All Stars", status:"配信中", memo0:"TuneCore Japan・シングル・歌詞あり・12/27から配信中", note:false},
-  {id:"s115", reg:"", title:"雪を知らない港から", kana:"ユキヲシラナイミナトカラ", artist:"Seira Lumen", status:"手続完了", memo0:"TuneCore Japan・シングル・審査通過（12/29 TuneCoreで配信中表示）・歌詞あり・配信日と配信リンクは未確認", note:false},
+  {id:"s115", release:"2026-12-27", link:"https://linkco.re/CpErrXXM", reg:"", title:"雪を知らない港から", kana:"ユキヲシラナイミナトカラ", artist:"Seira Lumen", status:"配信中", memo0:"TuneCore Japan・シングル・歌詞あり・12/27から配信中", note:false},
   {id:"s116", release:"2026-12-31", link:"https://linkco.re/bDUeD3aZ", reg:"", title:"January Sky", en:"January Sky", kana:"ジャニュアリースカイ", artist:"w-Band", status:"手続完了", memo0:"TuneCore Japan・シングル・歌詞あり・リリース予定 12/31（TuneCoreダッシュボードで確認）", note:false},
 ];
